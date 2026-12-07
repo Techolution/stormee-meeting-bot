@@ -263,7 +263,14 @@ class BotHandler:
 
     # --- Recording ------------------------------------------------------------
     async def start_recording(
-        self, session_id: str, meeting_id: str | None = None
+        self,
+        session_id: str,
+        meeting_id: str | None = None,
+        *,
+        max_duration_seconds: Optional[int] = None,
+        generate_incremental_highlights: Optional[bool] = None,
+        mode_ids: Optional[List[str]] = None,
+        agenda: Optional[str] = None,
     ) -> Dict[str, Any]:
         async with self._locks.acquire(session_id):
             session = await self._session_service.require_session(session_id)
@@ -277,7 +284,12 @@ class BotHandler:
 
             client = await self._client_for_session(session)
             response = await client.start_recording(
-                self._worker_session_id(session), meeting_id
+                self._worker_session_id(session),
+                meeting_id,
+                max_duration_seconds=max_duration_seconds,
+                generate_incremental_highlights=generate_incremental_highlights,
+                mode_ids=mode_ids,
+                agenda=agenda,
             )
             # The worker response is authoritative for recording attribution.
             meeting_id = response["meetingId"]

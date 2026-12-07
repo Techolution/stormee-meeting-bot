@@ -8,7 +8,7 @@ handed in by the caller, which has already resolved it.
 from __future__ import annotations
 
 import os
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
 
@@ -76,9 +76,23 @@ class BotClient:
 
     # --- Recording -----------------------------------------------------------
     async def start_recording(
-        self, session_id: str, meeting_id: Optional[str] = None
+        self,
+        session_id: str,
+        meeting_id: Optional[str] = None,
+        *,
+        max_duration_seconds: Optional[int] = None,
+        generate_incremental_highlights: Optional[bool] = None,
+        mode_ids: Optional[List[str]] = None,
+        agenda: Optional[str] = None,
     ) -> Dict[str, Any]:
-        return await self.api_client.start_recording(session_id, meeting_id)
+        return await self.api_client.start_recording(
+            session_id,
+            meeting_id,
+            max_duration_seconds=max_duration_seconds,
+            generate_incremental_highlights=generate_incremental_highlights,
+            mode_ids=mode_ids,
+            agenda=agenda,
+        )
 
     async def stop_recording(self, meeting_id: str) -> Dict[str, Any]:
         return await self.api_client.stop_recording(meeting_id)

@@ -144,6 +144,10 @@ async def start_recording(
     result = await handler.start_recording(
         session_id,
         meeting_id=request.meeting_id if request else None,
+        max_duration_seconds=request.max_duration_seconds if request else None,
+        generate_incremental_highlights=request.generate_incremental_highlights if request else None,
+        mode_ids=request.mode_ids if request else None,
+        agenda=request.agenda if request else None,
     )
     return SessionActionResponse(
         message="Recording start accepted",
