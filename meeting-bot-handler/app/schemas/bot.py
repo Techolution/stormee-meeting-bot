@@ -92,6 +92,10 @@ class StartRecordingRequest(BaseModel):
         min_length=1,
         examples=["abc-defg-hij_20260917T143045IST"],
     )
+    max_duration_seconds: Optional[int] = Field(default=None, gt=0)
+    generate_incremental_highlights: Optional[bool] = None
+    mode_ids: Optional[list[str]] = None
+    agenda: Optional[str] = Field(default=None, min_length=1)
 
 
 class PlayAudioRequest(BaseModel):

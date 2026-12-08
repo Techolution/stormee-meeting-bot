@@ -17,7 +17,7 @@ Two rules the bot API imposes, honoured here:
 from __future__ import annotations
 
 import logging
-from typing import Any, Dict, Optional, Tuple
+from typing import Any, Dict, List, Optional, Tuple
 
 import httpx
 
@@ -190,9 +190,24 @@ class MeetingApiClient:
 
     # --- Recording -----------------------------------------------------------
     async def start_recording(
-        self, session_id: str, meeting_id: Optional[str] = None
+        self,
+        session_id: str,
+        meeting_id: Optional[str] = None,
+        *,
+        max_duration_seconds: Optional[int] = None,
+        generate_incremental_highlights: Optional[bool] = None,
+        mode_ids: Optional[List[str]] = None,
+        agenda: Optional[str] = None,
     ) -> Dict[str, Any]:
-        payload = {"sessionId": session_id, "meetingId": meeting_id}
+        # Optional fields are sent only when provided so the bot's own defaults apply.
+        payload = {
+            "sessionId": session_id,
+            "meetingId": meeting_id,
+            "maxDurationSeconds": max_duration_seconds,
+            "generateIncrementalHighlights": generate_incremental_highlights,
+            "modeIds": mode_ids,
+            "agenda": agenda,
+        }
         payload = {key: value for key, value in payload.items() if value is not None}
         return await self._request(
             "POST", "/recordings/start", json_data=payload
